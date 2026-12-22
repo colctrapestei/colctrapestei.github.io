@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天天一看_每日资讯速览平台_早晚三次微阅读</title>
+<meta name="description" content="天天一看是面向城市读者的每日资讯速览平台，每日早晚推送精选要闻、行业观察与生活提示，帮助你在碎片时间高效了解世界。">
+<meta name="keywords" content="天天一看,每日资讯速览,早晚微阅读,碎片时间阅读">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="天天一看_每日资讯速览平台_早晚三次微阅读">
+<meta property="og:description" content="天天一看，每天为城市读者梳理精选要闻、行业观察与生活提示，早晚各一刷，读懂热点脉络。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.tiantianyikan.example/">
+<style>
+:root{
+  --brand:#0f5f6b;
+  --brand-2:#12808f;
+  --brand-3:#0b4650;
+  --accent:#e08a3c;
+  --accent-soft:#fbe6d2;
+  --ink:#14252b;
+  --ink-2:#41575e;
+  --ink-3:#74888f;
+  --line:#dbe6e8;
+  --bg:#f5f9fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,95,107,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.35;color:var(--ink);margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,249,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand-3);display:flex;align-items:center;gap:.5rem;flex:0 0 auto;
+}
+.logo .dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--brand-2));
+  box-shadow:0 0 0 4px rgba(224,138,60,.16);
+}
+.logo small{font-size:.68rem;font-weight:600;color:var(--ink-3);letter-spacing:.1em;margin-left:.15rem}
+.nav-toggle{
+  display:none;margin-left:auto;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav{display:flex;gap:.15rem;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a{
+  padding:.45rem .7rem;border-radius:10px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+.nav a:hover{background:#e3f1f3;color:var(--brand-3)}
+.nav a.active{color:var(--brand-3);background:#dcefF2;background:#dceff2}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 88% 8%,rgba(18,128,143,.16),transparent 55%),
+    radial-gradient(90% 70% at 5% 96%,rgba(224,138,60,.16),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,#eef6f7 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;
+  align-items:center;padding:3.4rem 0 3.2rem;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#e2f2f4;color:var(--brand-3);
+  font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.kicker::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(1.9rem,4.2vw,2.9rem);letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand-2)}
+.lead{font-size:1.06rem;color:var(--ink-2);max-width:34em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;background:var(--brand);color:#fff;
+}
+.btn:hover{background:var(--brand-3);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,95,107,.25)}
+.btn.ghost{background:#fff;color:var(--brand-3);border-color:#b9d8dd}
+.btn.ghost:hover{background:#eaf5f7;color:var(--brand-3)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-2);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:6px solid #fff}
+.badge-float{
+  position:absolute;bottom:-18px;left:-18px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.84rem;color:var(--ink-2);
+  display:flex;align-items:center;gap:.6rem;max-width:230px;
+}
+.badge-float strong{color:var(--brand-3)}
+.pulse{width:.55rem;height:.55rem;border-radius:50%;background:#2e9e6b;box-shadow:0 0 0 0 rgba(46,158,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}
+
+/* sections */
+section{padding:3.6rem 0}
+.sec-head{max-width:52em;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem)}
+.sec-head p{color:var(--ink-2);margin:0}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;display:block;margin-bottom:.4rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* tags filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.6rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.tag-btn:hover{border-color:var(--brand-2);color:var(--brand-3)}
+.tag-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.48rem .8rem;font-size:.9rem;min-width:180px;
+  background:#fff;color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{border-color:var(--brand-2)}
+.result-hint{font-size:.85rem;color:var(--ink-3);margin:0 0 1rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d8dd}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8f1f3}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .chip{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(11,70,80,.86);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.15rem 1.2rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.08rem;margin:0}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.card-meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.4rem}
+.ico-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:10px;
+  padding:.3rem .62rem;font-size:.82rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.ico-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ico-btn.liked{background:#fdf0e3;border-color:var(--accent);color:#b96b1e}
+.ico-btn.saved{background:#e6f4f6;border-color:var(--brand-2);color:var(--brand-3)}
+
+/* schedule */
+.sched-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.sched{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.4rem;
+  position:relative;transition:.25s;
+}
+.sched:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.sched .time{
+  font-size:1.55rem;font-weight:800;color:var(--brand-2);letter-spacing:-.01em;
+}
+.sched h3{font-size:1.05rem;margin:.5rem 0 .4rem}
+.sched p{font-size:.9rem;color:var(--ink-2);margin:0}
+.sched::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:var(--radius) 0 0 var(--radius);
+  background:linear-gradient(180deg,var(--brand-2),var(--accent));
+}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.split img{border-radius:20px;border:6px solid #fff;box-shadow:var(--shadow)}
+.list-check{list-style:none;padding:0;margin:1rem 0 0}
+.list-check li{position:relative;padding-left:1.8rem;margin-bottom:.85rem;color:var(--ink-2);font-size:.95rem}
+.list-check li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;width:1.25rem;height:1.25rem;border-radius:50%;
+  background:#e2f2f4;color:var(--brand-3);font-size:.78rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* numbers */
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;text-align:center}
+.counter{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1rem}
+.counter b{display:block;font-size:1.9rem;color:var(--brand-2);letter-spacing:-.02em}
+.counter span{font-size:.86rem;color:var(--ink-3)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.85rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--ink);padding:1rem 1.2rem;cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f2f8f9}
+.faq-q .sign{color:var(--brand-2);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.2rem 1.1rem}
+.faq-a p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-3),var(--brand-2));
+  color:#e8f2f3;border-radius:22px;padding:2.6rem 2rem;text-align:center;
+}
+.cta-band h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.cta-band p{color:#cfe3e6;max-width:44em;margin:0 auto 1.4rem}
+.cta-band .btn{background:var(--accent);color:#fff}
+.cta-band .btn:hover{background:#c9762c;color:#fff}
+
+/* footer */
+.site-footer{background:#0c3a43;color:#b8cfd3;padding:3rem 0 1.5rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.95rem;letter-spacing:.06em;margin-bottom:.9rem}
+.site-footer a{color:#b8cfd3;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem;font-size:.9rem}
+.footer-brand p{font-size:.9rem;max-width:30em;color:#a6c1c6}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8ba9ae;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* toast / modal / top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:rgba(12,58,67,.95);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(12,58,67,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:400;
+}
+.modal.show{display:flex}
+.modal-card{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.7rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card h3{margin-bottom:.6rem}
+.modal-card p{font-size:.92rem;color:var(--ink-2)}
+.modal-card input{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.62rem .8rem;
+  font-size:.92rem;font-family:inherit;margin-bottom:.9rem;color:var(--ink);
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(15,95,107,.3);opacity:0;pointer-events:none;transition:.25s;z-index:250;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-3)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem;padding:2.6rem 0}
+  .split{grid-template-columns:1fr;gap:1.8rem}
+  .sched-grid{grid-template-columns:repeat(2,1fr)}
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1.25rem 1rem;gap:.15rem;
+    box-shadow:0 12px 24px rgba(15,95,107,.10);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .6rem;border-radius:8px}
+  .topbar{position:relative}
+  .hero-stats{gap:1.2rem}
+  .sched-grid{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .filter-bar{gap:.45rem}
+  .cta-band{padding:2rem 1.2rem}
+  .counters{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+@media (max-width:480px){
+  .counters{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .stat b{font-size:1.25rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="logo" href="#top" aria-label="天天一看首页">
+      <span class="dot" aria-hidden="true"></span>天天一看<small>DAILY</small>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav class="nav" id="mainNav" aria-label="页内导航">
+      <a href="#today" class="active">今日速览</a>
+      <a href="#schedule">推送节奏</a>
+      <a href="#themes">本期主题</a>
+      <a href="#method">编辑方法</a>
+      <a href="#service">会员服务</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">每日资讯速览 · 早晚两次推送</span>
+        <h1>把一天的信息，压缩成<em>天天一看</em>的十分钟</h1>
+        <p class="lead">天天一看面向城市通勤族与职场阅读者，每天早上 7:30 与晚上 21:00 各推送一期精简版本，每期覆盖要闻、行业观察与生活提示三类内容，帮助你在碎片时间里掌握值得关注的变化。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#today">查看今天的精选</a>
+          <a class="btn ghost" href="#schedule">了解推送节奏</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>2 期/日</b><span>早间版与夜间版</span></div>
+          <div class="stat"><b>12 分钟</b><span>平均单期阅读时长</span></div>
+          <div class="stat"><b>86%</b><span>订阅者连续阅读率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=70" alt="天天一看编辑台正在整理当日要闻版面与阅读提纲" loading="lazy">
+        <div class="badge-float">
+          <span class="pulse" aria-hidden="true"></span>
+          <span><strong>今日已更新</strong><br>第 412 期 · 早间版</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="today" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">TODAY</span>
+        <h2>今日速览：可按主题筛选的精选条目</h2>
+        <p>天天一看的编辑团队每天从公开信源中筛出 9 条值得读的内容，再按读者关心的主题归类。你可以用下面的标签快速筛选，或在搜索框中输入关键词即时过滤。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="tag-btn on" data-tag="all">全部</button>
+        <button class="tag-btn" data-tag="city">城市</button>
+        <button class="tag-btn" data-tag="tech">科技</button>
+        <button class="tag-btn" data-tag="life">生活</button>
+        <button class="tag-btn" data-tag="work">职场</button>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索本期条目…" aria-label="搜索本期条目">
+          <button class="ico-btn" id="searchBtn" type="button">筛选</button>
+        </div>
+      </div>
+      <p class="result-hint" id="resultHint">当前显示 9 条内容，覆盖城市、科技、生活与职场四个方向。</p>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-tag="city" data-key="地铁 夜间 末班 城市 出行">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="城市地铁站夜间末班车运行时站台灯光通明" loading="lazy">
+            <span class="chip">城市</span>
+          </div>
+          <div class="card-body">
+            <h3>夜间接驳线路延长半小时</h3>
+            <p>多条夜间接驳线路调整收班时间，末班后新增两班区间车，通勤族可关注站内公告。</p>
+            <div class="card-meta"><span>12月3日</span><span>·</span><span>城市出行</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="42">👍 42</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="tech" data-key="人工智能 终端 芯片 算力 科技">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="科技主题配图：电路板与芯片特写呈现算力设备细节" loading="lazy">
+            <span class="chip">科技</span>
+          </div>
+          <div class="card-body">
+            <h3>端侧模型走进日常设备</h3>
+            <p>新一代终端设备把模型推理放在本地完成，响应更快，也减少了对网络连接的依赖。</p>
+            <div class="card-meta"><span>12月3日</span><span>·</span><span>技术观察</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="67">👍 67</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="life" data-key="冬季 健康 作息 运动 生活">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=70" alt="生活主题配图：清晨桌面上的饮品与阅读笔记" loading="lazy">
+            <span class="chip">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>冬季作息的三处微调</h3>
+            <p>把起床、午间活动与就寝时间各前移十五分钟，比一次性大幅调整更容易坚持。</p>
+            <div class="card-meta"><span>12月3日</span><span>·</span><span>生活提示</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="53">👍 53</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="work" data-key="远程 协作 会议 职场 效率">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="职场主题配图：团队在会议室围绕屏幕讨论协作计划" loading="lazy">
+            <span class="chip">职场</span>
+          </div>
+          <div class="card-body">
+            <h3>混合办公的会议减半实验</h3>
+            <p>部分团队把固定例会压缩为每两周一次，用书面同步替代日常碰头，专注时长明显回升。</p>
+            <div class="card-meta"><span>12月3日</span><span>·</span><span>工作方式</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="38">👍 38</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="city" data-key="社区 集市 周末 城市 活动">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=700&q=70" alt="城市主题配图：街道边的周末社区集市摊位与来往人群" loading="lazy">
+            <span class="chip">城市</span>
+          </div>
+          <div class="card-body">
+            <h3>周末社区集市的参与方式</h3>
+            <p>摊位报名改为线上登记，居民可提前查询品类分布，减少现场排队与重复往返。</p>
+            <div class="card-meta"><span>12月2日</span><span>·</span><span>社区生活</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="29">👍 29</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="tech" data-key="数据 安全 隐私 科技 提醒">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=70" alt="科技主题配图：显示代码与安全锁标识的屏幕界面" loading="lazy">
+            <span class="chip">科技</span>
+          </div>
+          <div class="card-body">
+            <h3>账号安全检查的四个动作</h3>
+            <p>梳理已授权应用、开启登录提醒、更换重复密码、关闭不常用的第三方同步，一周内即可完成。</p>
+            <div class="card-meta"><span>12月2日</span><span>·</span><span>数字安全</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="45">👍 45</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="life" data-key="阅读 书单 笔记 生活 习惯">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=70" alt="生活主题配图：书桌上摊开的书本与一杯热饮" loading="lazy">
+            <span class="chip">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>把长文拆成三段来读</h3>
+            <p>先读开头与结论，再回到中部找证据，最后写一句自己的判断，阅读效率比通读提升不少。</p>
+            <div class="card-meta"><span>12月2日</span><span>·</span><span>阅读方法</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="61">👍 61</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="work" data-key="技能 学习 转型 职场 成长">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="职场主题配图：桌面上并排摆放的笔记本与学习计划表" loading="lazy">
+            <span class="chip">职场</span>
+          </div>
+          <div class="card-body">
+            <h3>用一个小项目验证新技能</h3>
+            <p>与其报很多课程，不如挑一个真实的小任务在两周内做完，成果本身会成为最好的简历素材。</p>
+            <div class="card-meta"><span>12月1日</span><span>·</span><span>职业成长</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="34">👍 34</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="city" data-key="城市 街区 步行 改造 公共空间">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="城市主题配图：改造后的城市步行街区与沿街建筑外立面" loading="lazy">
+            <span class="chip">城市</span>
+          </div>
+          <div class="card-body">
+            <h3>步行街区改造后的公共空间</h3>
+            <p>新增座椅与遮阴设施后，街区停留时间延长，沿街小店的午间客流也有可见增长。</p>
+            <div class="card-meta"><span>12月1日</span><span>·</span><span>公共空间</span></div>
+            <div class="card-actions">
+              <button class="ico-btn like-btn" type="button" data-count="27">👍 27</button>
+              <button class="ico-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SCHEDULE</span>
+        <h2>天天一看的推送节奏：三个时间段，各司其职</h2>
+        <p>我们把一天的阅读拆成三个时间窗，每一期都有明确的阅读目标，避免信息重复，也避免在同一个时段塞给读者过多的内容。</p>
+      </div>
+      <div class="sched-grid">
+        <div class="sched">
+          <div class="time">07:30</div>
+          <h3>早间版 · 三分钟出门前</h3>
+          <p>以昨日深夜到今日清晨的动态为主，保留两条国际要闻与一条本地提示，读完即可出门，不占用早餐时间。</p>
+        </div>
+        <div class="sched">
+          <div class="time">12:20</div>
+          <h3>午间加餐 · 议题小卡片</h3>
+          <p>只推送一张议题卡片，包含一个数据、一个反常识观点与一句提问，适合午休时花两分钟看清一件事。</p>
+        </div>
+        <div class="sched">
+          <div class="time">21:00</div>
+          <h3>夜间版 · 十点前收尾</h3>
+          <p>以行业观察、深度解读与生活方式内容为主，末尾附一段明日提示，帮助读者把一天的注意力收回来。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="alt">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">THEMES</span>
+        <h2>本期主题：在信息密度与阅读舒适之间找平衡</h2>
+        <p>天天一看的选稿标准并不追求“最多”，而是追求“最有用”。编辑每天会用同一把尺子衡量一条内容：读者读完它，能不能做出一个更清楚的判断，或者改变今天的一个小决定。</p>
+        <ul class="list-check">
+          <li><strong>去重复：</strong>同一事件只保留一条主稿，其余线索合并到时间线里。</li>
+          <li><strong>给背景：</strong>每条内容至少补充一句来龙去脉，避免断章取义。</li>
+          <li><strong>标来源：</strong>公开信源与数据口径一律注明，方便读者自行核对。</li>
+          <li><strong>留空白：</strong>每期控制在九条内容以内，宁可少发，也不堆满屏幕。</li>
+          <li><strong>可追溯：</strong>往期内容全部可检索，形成个人的信息档案。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="天天一看编辑在笔记本上记录本期选题清单与来源核对要点" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">METHOD</span>
+        <h2>编辑方法：一条内容进入天天一看之前会经过什么</h2>
+        <p>信息可靠性是我们最在意的事。下面四个环节每天都在重复，也正是天天一看与普通资讯聚合的区别所在。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=70" alt="编辑筛选环节：多块屏幕同时展示不同信源页面用于交叉核对" loading="lazy">
+            <span class="chip">环节一</span>
+          </div>
+          <div class="card-body">
+            <h3>初筛：从信源清单开始</h3>
+            <p>编辑从固定信源清单中抓取当日内容，先剔除重复报道与来源不明的转述，把候选条目压缩到三十条左右。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?auto=format&fit=crop&w=700&q=70" alt="交叉验证环节：两种不同来源的资料并排放置进行比对" loading="lazy">
+            <span class="chip">环节二</span>
+          </div>
+          <div class="card-body">
+            <h3>核验：两个以上独立来源</h3>
+            <p>涉及数据与时间点的内容必须有第二个独立来源印证，核对不通过的条目直接进入观察区，等次日再判断。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=70" alt="编辑撰写环节：在文档中把密集信息整理成精简条目的过程" loading="lazy">
+            <span class="chip">环节三</span>
+          </div>
+          <div class="card-body">
+            <h3>改写：压低字数，保留判断</h3>
+            <p>把每条内容压到八十至一百二十字，先写结论再写依据，去掉形容词与情绪化表达，留下可被验证的信息。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="终审环节：编辑部在电脑前检查当期刊物版面与标注格式" loading="lazy">
+            <span class="chip">环节四</span>
+          </div>
+          <div class="card-body">
+            <h3>终审：统一标注与排序</h3>
+            <p>终审统一来源标注格式、检查时间表述是否准确，并按读者关注度排序，确保打开第一眼看到的是最重要的一条。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">NUMBERS</span>
+        <h2>一年下来，天天一看积累了什么</h2>
+        <p>这些数字来自我们自己的内容后台统计，反映的是编辑投入与读者停留的实际情况。</p>
+      </div>
+      <div class="counters">
+        <div class="counter"><b>824</b><span>累计推送期数</span></div>
+        <div class="counter"><b>7400+</b><span>已刊发条目</span></div>
+        <div class="counter"><b>18</b><span>覆盖内容方向</span></div>
+        <div class="counter"><b>12 分钟</b><span>单期平均阅读时长</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SERVICE</span>
+        <h2>会员服务与读者反馈入口</h2>
+        <p>天天一看提供免费的每日公开版，也提供面向深度阅读者的会员版。会员版额外包含往期检索、主题专题与每周一次的长文合集。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-body">
+            <h3>公开版 · 免费</h3>
+            <p>每日早晚两期推送，午间议题卡片，以及当天的精选列表。适合刚开始建立阅读习惯的读者。</p>
+            <div class="card-actions">
+              <button class="ico-btn" data-toast="已记录你的公开版订阅意向">订阅公开版</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>会员版 · 深度阅读</h3>
+            <p>包含往期全量检索、每期作者手记、专题长文合集，以及每周五的编辑挑选与推荐说明。</p>
+            <div class="card-actions">
+              <button class="ico-btn" data-toast="会员版介绍链接已复制到剪贴板">了解会员版</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>读者反馈 · 随时提交</h3>
+            <p>发现事实错误、表述不清或希望补充的内容，可以直接通过弹窗提交，我们会在下一个推送周期内回应。</p>
+            <div class="card-actions">
+              <button class="ico-btn" id="feedbackBtn">提交反馈</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于天天一看的常见问题</h2>
+        <p>以下问题来自读者最常提到的四点，如果你还有疑问，可以通过页面底部的反馈入口告诉我们。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            天天一看每天会推送多少条内容？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>早间版与夜间版各不超过九条，午间加餐只有一张议题卡片。我们刻意把上限压低，让读者能在十分钟内读完，而不是被信息量劝退。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            内容来源是否可靠，可以自己核对吗？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>每条内容都标注公开信源与数据口径，涉及关键数据的条目要求两个以上独立来源印证。会员版提供完整来源列表，可逐条回溯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            可以只看夜间版吗？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以。三个时段相互独立，早晚两期内容不重复。你可以在订阅设置里关闭任意时段，随时再打开。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            觉得自己有值得分享的信息，可以投稿吗？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>欢迎。天天一看设有读者线索入口，编辑会按同样标准核验线索，被采用的线索会在当期条目末尾致谢。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>现在开始，把天天一看放进你的早晚节奏</h2>
+        <p>订阅免费公开版，每天早上 7:30 收到一份精简要闻，晚上 21:00 收到一份行业与生活观察。不需要额外安装应用，也不需要做任何设置。</p>
+        <button class="btn" id="subBtn">订阅天天一看</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>天天一看</h4>
+        <p>天天一看是一个面向城市读者的每日资讯速览平台，坚持精简、核验与留白，让信息重新变得可读。</p>
+      </div>
+      <div>
+        <h4>栏目</h4>
+        <ul>
+          <li><a href="#today">今日速览</a></li>
+          <li><a href="#schedule">推送节奏</a></li>
+          <li><a href="#themes">本期主题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#method">编辑方法</a></li>
+          <li><a href="#service">会员服务</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>读者入口</h4>
+        <ul>
+          <li><a href="#" id="copyLink">复制本页链接</a></li>
+          <li><a href="#" id="submitEntry">提交线索</a></li>
+          <li><a href="#top">回到页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 天天一看 · 每日资讯速览</span>
+      <span>内容仅供阅读参考，不构成任何投资或决策建议</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">提交读者反馈</h3>
+    <p id="modalDesc">请描述你发现的问题或希望我们补充的内容，编辑会在下一个推送周期内回应。</p>
+    <input id="modalInput" type="text" placeholder="用一句话说明你的反馈…" aria-label="反馈内容">
+    <div class="modal-actions">
+      <button class="ico-btn" id="modalCancel" type="button">取消</button>
+      <button class="btn" id="modalOk" type="button">提交</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById("navToggle");
+  var nav=document.getElementById("mainNav");
+  navToggle.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",open?"true":"false");
+    navToggle.textContent=open?"✕ 关闭":"☰ 目录";
+  });
+  nav.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+      navToggle.textContent="☰ 目录";
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute("href"));}).filter(Boolean);
+  function highlight(){
+    var pos=window.scrollY+120,current=sections[0];
+    sections.forEach(function(s){ if(s.offsetTop<=pos) current=s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle("active",a.getAttribute("href")==="#"+current.id);
+    });
+  }
+  window.addEventListener("scroll",highlight,{passive:true});
+  highlight();
+
+  /* 标签筛选 + 搜索过滤 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll("#cardGrid .card"));
+  var tagBtns=Array.prototype.slice.call(document.querySelectorAll(".tag-btn"));
+  var searchInput=document.getElementById("searchInput");
+  var searchBtn=document.getElementById("searchBtn");
+  var resultHint=document.getElementById("resultHint");
+  var activeTag="all";
+
+  function applyFilter(){
+    var q=(searchInput.value||"").trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tagOk=activeTag==="all"||card.dataset.tag===activeTag;
+      var key=(card.dataset.key||"")+" "+card.querySelector("h3").textContent+" "+card.querySelector("p").textContent;
+      var qOk=!q||key.toLowerCase().indexOf(q)>-1;
+      var show=tagOk&&qOk;
+      card.style.display=show?"":"none";
+      if(show) shown++;
+    });
+    if(q||activeTag!=="all"){
+      resultHint.textContent="按当前条件筛出 "+shown+" 条内容"+(q?"，关键词为“"+q+"”":"")+"。";
+    }else{
+      resultHint.textContent="当前显示 9 条内容，覆盖城市、科技、生活与职场四个方向。";
+    }
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      tagBtns.forEach(function(b){b.classList.remove("on");});
+      btn.classList.add("on");
+      activeTag=btn.dataset.tag;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener("input",applyFilter);
+  searchBtn.addEventListener("click",applyFilter);
+
+  /* 点赞与收藏状态切换 */
+  document.addEventListener("click",function(e){
+    var like=e.target.closest(".like-btn");
+    if(like){
+      var base=parseInt(like.dataset.count,10);
+      if(like.classList.contains("liked")){
+        like.classList.remove("liked");
+        like.textContent="👍 "+base;
+      }else{
+        like.classList.add("liked");
+        like.textContent="👍 "+(base+1);
+      }
+      return;
+    }
+    var save=e.target.closest(".save-btn");
+    if(save){
+      if(save.classList.contains("saved")){
+        save.classList.remove("saved");
+        save.textContent="☆ 收藏";
+        showToast("已取消收藏");
+      }else{
+        save.classList.add("saved");
+        save.textContent="★ 已收藏";
+        showToast("已加入你的收藏");
+      }
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  Array.prototype.slice.call(document.querySelectorAll(".faq-q")).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById("toast");
+  var toastTimer=null;
+  function showToast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);
+  }
+
+  /* 弹窗：反馈 / 提交线索 */
+  var modal=document.getElementById("modal");
+  var modalTitle=document.getElementById("modalTitle");
+  var modalDesc=document.getElementById("modalDesc");
+  var modalInput=document.getElementById("modalInput");
+  var modalOk=document.getElementById("modalOk");
+  function openModal(title,desc,placeholder,okText){
+    modalTitle.textContent=title;
+    modalDesc.textContent=desc;
+    modalInput.value="";
+    modalInput.placeholder=placeholder;
+    modalOk.textContent=okText;
+    modal.classList.add("show");
+    modalInput.focus();
+  }
+  function closeModal(){modal.classList.remove("show");}
+
+  document.getElementById("feedbackBtn").addEventListener("click",function(){
+    openModal("提交读者反馈","请描述你发现的问题或希望我们补充的内容，编辑会在下一个推送周期内回应。","用一句话说明你的反馈…","提交");
+  });
+  var submitEntry=document.getElementById("submitEntry");
+  submitEntry.addEventListener("click",function(e){
+    e.preventDefault();
+    openModal("提交读者线索","如果你身边有值得分享的信息或现场记录，填一句概括，编辑会按同样标准核验。","一句话概括这条线索…","提交线索");
+  });
+  document.getElementById("modalCancel").addEventListener("click",closeModal);
+  modalOk.addEventListener("click",function(){
+    var v=(modalInput.value||"").trim();
+    closeModal();
+    showToast(v?"已收到，感谢你的反馈":"已关闭，欢迎随时再来");
+  });
+  modal.addEventListener("click",function(e){if(e.target===modal) closeModal();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape") closeModal();});
+
+  /* 复制链接 */
+  document.getElementById("copyLink").addEventListener("click",function(e){
+    e.preventDefault();
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast("本页链接已复制");},function(){showToast("请手动复制地址栏链接");});
+    }else{
+      showToast("请手动复制地址栏链接");
+    }
+  });
+
+  /* 订阅按钮 */
+  document.getElementById("subBtn").addEventListener("click",function(){
+    showToast("订阅成功，明天 7:30 见");
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-toast]")).forEach(function(btn){
+    btn.addEventListener("click",function(){showToast(btn.dataset.toast);});
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    toTop.classList.toggle("show",window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"天天一看",
+  "alternateName":"天天一看每日资讯速览",
+  "url":"https://www.tiantianyikan.example/",
+  "description":"天天一看是面向城市读者的每日资讯速览平台，每日早晚推送精选要闻、行业观察与生活提示。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"天天一看编辑部",
+    "url":"https://www.tiantianyikan.example/"
+  },
+  "mainEntityOfPage":{
+    "@type":"WebPage",
+    "@id":"https://www.tiantianyikan.example/",
+    "about":"每日资讯速览与早晚微阅读"
+  }
+}
+</script>
+</body>
+</html>
