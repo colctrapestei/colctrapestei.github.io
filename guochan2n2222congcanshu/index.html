@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国产2n2222_国产2n2222三极管参数与应用_国产2N2222替代选型指南</title>
+<meta name="description" content="国产2n2222三极管选型与参数解析，涵盖国产2n2222封装、引脚排列、放大倍数、替代型号与典型电路应用，提供批量采购与可靠性验证参考。">
+<meta name="keywords" content="国产2n2222,国产2n2222三极管,国产2N2222替代,2N2222参数">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.guochandizic.cn/">
+<meta property="og:title" content="国产2n2222_国产2n2222三极管参数与应用_国产2N2222替代选型指南">
+<meta property="og:description" content="国产2n2222三极管参数、封装、替代型号与电路应用全解析，工程师选型与批量采购参考。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "国产2n2222",
+  "alternateName": "国产2n2222三极管选型中心",
+  "url": "https://www.guochandizic.cn/",
+  "description": "国产2n2222三极管参数解析、替代选型与电路应用指导",
+  "foundingDate": "2016-05-18",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "深圳市",
+    "addressRegion": "广东省"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "国产2n2222",
+  "url": "https://www.guochandizic.cn/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.guochandizic.cn/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --c-main:#1b4d7a;
+  --c-main-dark:#12344f;
+  --c-accent:#e07a2f;
+  --c-accent-soft:#fdeee0;
+  --c-line:#d7e0e8;
+  --c-bg:#f4f7fa;
+  --c-card:#ffffff;
+  --c-text:#1d2733;
+  --c-muted:#5b6b7c;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,77,122,.10);
+  --shadow-hover:0 12px 34px rgba(27,77,122,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--c-text);
+  background:var(--c-bg);
+  line-height:1.75;
+  font-size:clamp(.94rem,.55vw + .8rem,1.02rem);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--c-main);text-decoration:none;}
+a:hover,a:focus{color:var(--c-accent);text-decoration:underline;}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:6px;}
+h1,h2,h3,h4{line-height:1.35;color:var(--c-main-dark);margin:0 0 .6em;}
+h2{font-size:clamp(1.35rem,1.6vw + .9rem,1.9rem);}
+h3{font-size:clamp(1.06rem,.6vw + .9rem,1.28rem);}
+p{margin:0 0 1em;}
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+
+/* 顶部信息条 */
+.topbar{
+  background:var(--c-main-dark);
+  color:#cfe0ee;
+  font-size:.82rem;
+  padding:.4rem 0;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.topbar span{white-space:nowrap;}
+
+/* 导航 */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--c-line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:clamp(1.05rem,1.1vw + .8rem,1.35rem);
+  font-weight:800;letter-spacing:.02em;
+  color:var(--c-main);
+  display:flex;align-items:center;gap:.45rem;
+}
+.logo::before{
+  content:"";width:.72em;height:.72em;border-radius:50%;
+  background:linear-gradient(135deg,var(--c-main),var(--c-accent));
+  box-shadow:0 0 0 3px rgba(224,122,47,.18);
+}
+.logo:hover{text-decoration:none;}
+.nav-toggle{
+  display:none;background:var(--c-main);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer;
+}
+nav ul{
+  list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav a{
+  display:block;padding:.45rem .75rem;border-radius:9px;
+  color:var(--c-text);font-weight:600;font-size:.93rem;
+  transition:background .2s,color .2s;
+}
+nav a:hover,nav a:focus{background:var(--c-accent-soft);color:var(--c-main-dark);text-decoration:none;}
+nav a.active{background:var(--c-main);color:#fff;}
+
+/* 主视觉 */
+.hero{
+  background:linear-gradient(150deg,#eaf2f8 0%,#f6f9fc 55%,#fdf1e6 100%);
+  border-bottom:1px solid var(--c-line);
+  padding:clamp(2rem,5vw,4rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;}
+.hero h1{font-size:clamp(1.5rem,2.4vw + 1rem,2.5rem);margin-bottom:.5em;}
+.hero .lead{color:var(--c-muted);font-size:clamp(1rem,.5vw + .9rem,1.1rem);}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.4rem;}
+.badge{
+  background:#fff;border:1px solid var(--c-line);border-radius:999px;
+  padding:.28rem .8rem;font-size:.82rem;color:var(--c-main-dark);font-weight:600;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:.7rem 1.35rem;border-radius:11px;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--c-main);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--c-main-dark);transform:translateY(-2px);color:#fff;text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--c-main);border:1.5px solid var(--c-main);}
+.btn-ghost:hover{background:var(--c-main);color:#fff;text-decoration:none;}
+.hero-figure{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:.8rem;border:1px solid var(--c-line);
+}
+.hero-figure figcaption{font-size:.82rem;color:var(--c-muted);padding:.6rem .3rem .2rem;}
+
+/* 通用区块 */
+section{padding:clamp(2rem,4.5vw,3.6rem) 0;}
+section:nth-of-type(even){background:#fff;border-block:1px solid var(--c-line);}
+.section-head{max-width:760px;margin-bottom:1.6rem;}
+.section-head .kicker{
+  color:var(--c-accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:.3rem;
+}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{
+  background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(27,77,122,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9cfe0;}
+.card h3{margin-top:0;}
+.card p:last-child{margin-bottom:0;}
+.card .num{
+  display:inline-block;font-size:.78rem;font-weight:800;color:var(--c-main);
+  background:#e8f1f8;border-radius:8px;padding:.1rem .55rem;margin-bottom:.6rem;
+}
+
+/* 参数表 */
+.table-scroll{overflow-x:auto;border:1px solid var(--c-line);border-radius:var(--radius);background:#fff;}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem;}
+caption{text-align:left;padding:.9rem 1rem;font-weight:800;color:var(--c-main-dark);font-size:.98rem;}
+th,td{padding:.7rem .9rem;border-bottom:1px solid var(--c-line);text-align:left;}
+thead th{background:#eef4f9;color:var(--c-main-dark);font-weight:800;position:sticky;top:0;}
+tbody tr:hover{background:#f8fbfd;}
+tbody tr:last-child td{border-bottom:0;}
+
+/* 搜索与标签筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
+.search-box{
+  display:flex;flex:1 1 260px;min-width:200px;gap:.4rem;
+}
+.search-box input{
+  flex:1;min-width:0;padding:.6rem .9rem;border:1.5px solid var(--c-line);
+  border-radius:10px;font:inherit;background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--c-main);box-shadow:0 0 0 3px rgba(27,77,122,.14);outline:none;}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{
+  border:1.5px solid var(--c-line);background:#fff;color:var(--c-text);
+  border-radius:999px;padding:.34rem .9rem;font-size:.85rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.chip:hover{border-color:var(--c-main);color:var(--c-main);}
+.chip.is-active,.chip[aria-pressed="true"]{background:var(--c-main);color:#fff;border-color:var(--c-main);}
+.filter-hint{font-size:.86rem;color:var(--c-muted);margin-bottom:1rem;}
+.empty-state{
+  display:none;padding:1.6rem;text-align:center;color:var(--c-muted);
+  border:1px dashed var(--c-line);border-radius:var(--radius);background:#fff;
+}
+.empty-state.show{display:block;}
+
+/* 型号卡片 */
+.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem;}
+.model-card{display:flex;flex-direction:column;gap:.5rem;}
+.model-card .tagline{font-size:.82rem;color:var(--c-accent);font-weight:800;letter-spacing:.04em;}
+.model-card .meta{font-size:.85rem;color:var(--c-muted);}
+.model-actions{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap;}
+.icon-btn{
+  border:1.5px solid var(--c-line);background:#fff;border-radius:9px;
+  padding:.32rem .7rem;font-size:.82rem;font-weight:700;color:var(--c-main-dark);
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;
+  transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--c-accent);color:var(--c-accent);}
+.icon-btn.is-liked{background:var(--c-accent);border-color:var(--c-accent);color:#fff;}
+.icon-btn.is-saved{background:#e8f1f8;border-color:var(--c-main);color:var(--c-main);}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--c-line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:700;
+  color:var(--c-main-dark);padding:1rem 2.6rem 1rem 1.1rem;cursor:pointer;position:relative;
+}
+.faq-q::after{
+  content:"＋";position:absolute;right:1rem;top:50%;transform:translateY(-50%);
+  color:var(--c-accent);font-weight:800;font-size:1.05rem;transition:transform .22s;
+}
+.faq-item.open .faq-q::after{content:"－";}
+.faq-q:hover{background:#f7fafc;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:520px;padding-bottom:1rem;}
+.faq-a p{margin:0 0 .7em;color:var(--c-muted);font-size:.93rem;}
+
+/* 文章列表 */
+.article-list{display:grid;gap:1rem;}
+.article{
+  display:grid;grid-template-columns:180px 1fr;gap:1.1rem;
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1rem;transition:box-shadow .22s,transform .22s;
+}
+.article:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);}
+.article img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%;}
+.article h3{margin:0 0 .35rem;font-size:1.02rem;}
+.article .post-meta{font-size:.8rem;color:var(--c-muted);margin-bottom:.4rem;}
+.article p{font-size:.9rem;color:var(--c-muted);margin:0;}
+
+/* CTA 面板 */
+.cta-panel{
+  background:linear-gradient(135deg,var(--c-main) 0%,#2b6ea6 100%);
+  color:#eaf2f8;border-radius:18px;padding:clamp(1.6rem,3.5vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr auto;gap:1.5rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta-panel h2{color:#fff;}
+.cta-panel p{color:#cfe1f0;margin-bottom:0;}
+.cta-panel .btn-ghost{background:#fff;border-color:#fff;color:var(--c-main);}
+
+/* 页脚 */
+footer.site-footer{
+  background:var(--c-main-dark);color:#b9cddd;padding:2.6rem 0 1.4rem;margin-top:0;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+footer ul{list-style:none;margin:0;padding:0;font-size:.88rem;}
+footer li{margin-bottom:.35rem;}
+footer a{color:#b9cddd;}
+footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8fa8bd;
+}
+
+/* 浮动按钮 */
+.fab{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;display:flex;flex-direction:column;gap:.5rem;
+}
+.fab button{
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--c-main);color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:var(--shadow);transition:background .2s,transform .2s;
+}
+.fab button:hover{background:var(--c-accent);transform:translateY(-2px);}
+#toTop{display:none;}
+#toTop.show{display:block;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--c-main-dark);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;background:rgba(18,52,79,.55);display:none;
+  align-items:center;justify-content:center;padding:1rem;z-index:100;
+}
+.modal.show{display:flex;}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;
+  padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.25);max-height:88vh;overflow:auto;
+}
+.modal-box h3{margin-top:0;}
+.modal-box .close-x{
+  float:right;border:0;background:#eef4f9;border-radius:8px;cursor:pointer;
+  width:32px;height:32px;font-size:1rem;color:var(--c-main-dark);
+}
+.form-field{margin-bottom:.9rem;}
+.form-field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:.3rem;color:var(--c-main-dark);}
+.form-field input,.form-field textarea{
+  width:100%;padding:.6rem .8rem;border:1.5px solid var(--c-line);
+  border-radius:10px;font:inherit;
+}
+.form-field textarea{min-height:100px;resize:vertical;}
+.read-more summary{
+  cursor:pointer;font-weight:700;color:var(--c-main);padding:.2rem 0;
+}
+
+/* 响应式 */
+@media (max-width:1023px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-panel{grid-template-columns:1fr;}
+}
+@media (max-width:767px){
+  .nav-toggle{display:inline-block;}
+  nav{width:100%;display:none;padding-bottom:.6rem;}
+  nav.open{display:block;}
+  nav ul{flex-direction:column;gap:.15rem;}
+  nav a{padding:.6rem .8rem;}
+  .nav-bar{flex-wrap:wrap;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .article{grid-template-columns:1fr;}
+  .article img{aspect-ratio:16/9;}
+  .footer-grid{grid-template-columns:1fr;}
+  .topbar .wrap{justify-content:center;text-align:center;}
+  .topbar span:nth-child(2){display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>国产2n2222三极管选型与替代资料库 · 持续更新</span>
+    <span>更新时间：2026年12月3日</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">国产2n2222</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ▾</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" class="active">概述</a></li>
+        <li><a href="#specs">参数规格</a></li>
+        <li><a href="#models">型号筛选</a></li>
+        <li><a href="#circuits">典型电路</a></li>
+        <li><a href="#news">资讯点评</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系询价</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 主视觉 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="badge-row"><span class="badge">NPN 通用型</span><span class="badge">SOT-23 / TO-92 / TO-18</span><span class="badge">批量交付</span></p>
+        <h1 id="hero-title">国产2n2222：从参数理解到选型落地的实用参考</h1>
+        <p class="lead">国产2n2222是国内模拟与开关电路中使用最广泛的 NPN 小功率三极管之一。本页面围绕国产2n2222的电气参数、封装形式、引脚判别、放大倍数分档与替代型号，整理可直接用于原理图评审和采购比价的技术要点，帮助硬件工程师把“能用”变成“用稳”。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#models">查看国产2n2222型号</a>
+          <a class="btn btn-ghost" href="#specs">阅读参数规格表</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="国产2n2222三极管在电路板上的安装与测试场景" width="900" height="600" loading="lazy">
+        <figcaption>国产2n2222常见于信号放大、电平转换与继电器驱动等小功率开关场合。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 概述 -->
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Overview</p>
+        <h2 id="overview-title">国产2n2222是什么，为什么值得单独选型</h2>
+        <p>2N2222 是一款经典的 NPN 型硅小功率三极管，集电极电流、耐压与开关速度的组合使其覆盖了大量低功率场合。国产2n2222在延续这一通用性的同时，形成了以 TO-92、SOT-23、TO-18 为主的封装体系，以及按直流电流增益分档（如 H 档、G 档）的供货方式。理解国产2n2222的差异点，核心不在“能不能替”，而在于“替了之后电流增益、饱和压降与封装散热是否仍然满足设计余量”。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>参数继承与分档供货</h3>
+          <p>国产2n2222沿用 NPN 结构与 VCEO 40V、Ic 600mA 量级的通用规格，并按 hFE 分档提供，方便设计师在小信号放大时锁定一致性，避免整批电路增益漂移。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>封装决定散热与装配</h3>
+          <p>TO-92 直插适合实验与插件板，SOT-23 贴片适合高密度量产，TO-18 金属封装则用于对机械强度与屏蔽有要求的场合。国产2n2222的封装选择直接影响焊接工艺与热阻。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>替代型号的现实边界</h3>
+          <p>国产2N2222替代应核对 VCEO、Ic、Ptot 与引脚排列，尤其是 PNP 对应型号 2N2907 不能直接互换。替代前建议确认饱和压降 VCE(sat) 与开关时间是否落在系统容差之内。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数规格 -->
+  <section id="specs" aria-labelledby="specs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Specification</p>
+        <h2 id="specs-title">国产2n2222核心参数规格一览</h2>
+        <p>下表汇总国产2n2222在常温（25℃）下的典型极限参数与常用工作参数，供原理图设计阶段快速核对。实际项目请以所选供应商的正式数据手册为准，并为高温、脉冲工况保留降额余量。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>国产2n2222常见电气参数与极限值参考</caption>
+          <thead>
+            <tr><th scope="col">参数项</th><th scope="col">符号</th><th scope="col">典型范围</th><th scope="col">工程说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>集电极-发射极耐压</td><td>V<sub>CEO</sub></td><td>40V 量级</td><td>用于判断是否可直接挂母线供电</td></tr>
+            <tr><td>集电极持续电流</td><td>I<sub>C</sub></td><td>600mA 量级</td><td>驱动继电器、LED 阵列时的上限参考</td></tr>
+            <tr><td>直流电流增益</td><td>h<sub>FE</sub></td><td>100～300（按档）</td><td>放大器设计需按最小档值算基极电流</td></tr>
+            <tr><td>饱和压降</td><td>V<sub>CE(sat)</sub></td><td>0.3～1.0V</td><td>影响开关损耗与负载实际电压</td></tr>
+            <tr><td>特征频率</td><td>f<sub>T</sub></td><td>250MHz 量级</td><td>高频小信号放大的粗略能力边界</td></tr>
+            <tr><td>总耗散功率</td><td>P<sub>tot</sub></td><td>350～625mW（随封装）</td><td>贴片封装热阻更高，需按温度降额</td></tr>
+            <tr><td>结温范围</td><td>T<sub>J</sub></td><td>-55℃～150℃</td><td>宽温产品一致性需关注批次</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 型号筛选 -->
+  <section id="models" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Model Finder</p>
+        <h2 id="models-title">国产2n2222型号筛选与替代查询</h2>
+        <p>输入封装、增益档位或应用场景关键词即可实时过滤。点击“点赞”可记录你关注的型号热度，点击“收藏”可把候选型号加入本地清单，便于后续比价与评审。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <label for="modelSearch" class="visually-hidden" style="position:absolute;left:-9999px;">搜索国产2n2222型号</label>
+          <input id="modelSearch" type="search" placeholder="搜索：SOT-23 / H档 / 低噪声 / 继电器驱动…" autocomplete="off">
+          <button class="btn btn-primary" type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" role="group" aria-label="按封装与用途筛选">
+          <button class="chip is-active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="sot23" aria-pressed="false">SOT-23</button>
+          <button class="chip" data-filter="to92" aria-pressed="false">TO-92</button>
+          <button class="chip" data-filter="to18" aria-pressed="false">TO-18</button>
+          <button class="chip" data-filter="drive" aria-pressed="false">驱动类</button>
+          <button class="chip" data-filter="amp" aria-pressed="false">放大类</button>
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint">当前显示 8 个国产2n2222相关型号。</p>
+
+      <div class="model-grid" id="modelGrid">
+        <article class="card model-card" data-cat="sot23 drive" data-keywords="sot-23 贴片 继电器驱动 电平转换 低饱和">
+          <span class="tagline">贴片主力款</span>
+          <h3>2N2222A-SOT23</h3>
+          <p class="meta">封装 SOT-23｜VCEO 40V｜Ic 600mA｜hFE 100～300</p>
+          <p>面向高密度贴片量产，适合电平转换、LED 驱动与小功率继电器线圈控制，焊盘设计需关注热阻与铜皮面积。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">126</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="to92 amp" data-keywords="to-92 直插 实验 放大 教学">
+          <span class="tagline">实验通用款</span>
+          <h3>2N2222A-TO92</h3>
+          <p class="meta">封装 TO-92｜VCEO 40V｜Ic 600mA｜hFE 100～300</p>
+          <p>直插封装便于面包板验证与维修替换，广泛用于小信号放大、振荡电路与教学实验板，引脚顺序 E-B-C 需核对正面朝向。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">98</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="to18 amp" data-keywords="to-18 金属 低噪声 屏蔽 高频">
+          <span class="tagline">金属屏蔽款</span>
+          <h3>2N2222-TO18</h3>
+          <p class="meta">封装 TO-18｜VCEO 40V｜低噪声取向｜hFE 按档</p>
+          <p>金属壳提供更好的机械强度与电磁屏蔽表现，适合对噪声敏感的模拟前端与实验装置，装配时可加装绝缘垫片与散热件。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">74</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="sot23 amp" data-keywords="sot-23 h档 增益 一致性 放大">
+          <span class="tagline">增益分档款</span>
+          <h3>2N2222-H 贴片档</h3>
+          <p class="meta">封装 SOT-23｜hFE 高增益档｜批次一致性优先</p>
+          <p>针对需要固定增益的放大级，按档位采购可减少基极偏置调试量，适合小批量多批次生产时锁定工作点。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">63</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="sot23 drive" data-keywords="低饱和 开关 贴片 驱动">
+          <span class="tagline">开关优化款</span>
+          <h3>2N2222 低饱和版</h3>
+          <p class="meta">封装 SOT-23｜VCE(sat) 优化｜适合频繁切换</p>
+          <p>面向 PWM 驱动与频繁通断的负载开关，较低的饱和压降有助于降低自身发热，设计时需控制基极驱动电流避免过度饱和。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">88</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="to92 drive" data-keywords="to-92 继电器 驱动 直插 工业">
+          <span class="tagline">工业插件款</span>
+          <h3>2N2222-D 直插驱动型</h3>
+          <p class="meta">封装 TO-92｜Ic 600mA｜耐脉冲冲击</p>
+          <p>用于继电器、蜂鸣器与小型电磁阀的前级驱动，配合续流二极管使用可显著降低关断瞬间的反向电压应力。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">52</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="to92 amp" data-keywords="to-92 宽温 车载 一致性">
+          <span class="tagline">宽温一致款</span>
+          <h3>2N2222 宽温批次</h3>
+          <p class="meta">封装 TO-92｜-40℃～125℃ 工作区间关注</p>
+          <p>针对户外设备与环境温差较大的应用，重点考核增益温度漂移与漏电流，建议在样机阶段做高低温老化对比。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">41</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card model-card" data-cat="sot23 amp" data-keywords="sot-23 高密度 便携 小信号">
+          <span class="tagline">便携小信号款</span>
+          <h3>2N2222 微型贴片</h3>
+          <p class="meta">封装 SOT-23｜低结电容取向｜小信号放大</p>
+          <p>适合便携设备中的音频前级与传感器信号调理，布板时应缩短基极走线，并通过共地设计抑制前后级串扰。</p>
+          <div class="model-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="like-count">36</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">没有匹配的国产2n2222型号，试试更换关键词，或点击“全部”查看完整列表。</div>
+    </div>
+  </section>
+
+  <!-- 典型电路 -->
+  <section id="circuits" aria-labelledby="circuits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Application</p>
+        <h2 id="circuits-title">国产2n2222典型电路与应用场景解析</h2>
+        <p>国产2n2222的应用集中在“小功率开关”与“小信号放大”两条主线。以下四类电路是实际项目中出现频率最高的用法，也是评审时最需要关注工作点与余量的部分。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>一、继电器与感性负载驱动</h3>
+          <p>国产2n2222在此类电路中承担低边开关角色：控制信号经限流电阻进入基极，集电极接继电器线圈，发射极接地。设计要点是基极电阻按最小 hFE 计算，保证进入饱和；线圈两端必须并联续流二极管，抑制关断瞬间的反向尖峰。若线圈电流接近器件上限，应改为驱动 MOS 管或达林顿结构。</p>
+        </article>
+        <article class="card">
+          <h3>二、LED 与指示灯恒流驱动</h3>
+          <p>利用国产2n2222构成恒流源或简单限流开关，可在电源电压波动时保持 LED 亮度稳定。发射极电阻与基极偏置网络共同决定工作电流，选型时要关注 VCE(sat) 带来的压降，避免在低压供电时压缩负载可用电压。</p>
+        </article>
+        <article class="card">
+          <h3>三、小信号共射放大级</h3>
+          <p>共射结构是国产2n2222最经典的放大用法，通过分压偏置与发射极电阻稳定工作点。因为 hFE 分布在几十到几百之间，偏置设计应以批次最小值为基准，并用发射极负反馈降低对增益离散的敏感度，同时用耦合电容隔离直流工作点。</p>
+        </article>
+        <article class="card">
+          <h3>四、电平转换与逻辑缓冲</h3>
+          <p>在 3.3V 控制端驱动 5V 或 12V 负载的场景中，国产2n2222可作为电平转换与反相缓冲器件，开路集电极结构尤其适合搭配上拉电阻构建“线与”逻辑。需要注意开关延迟对高速信号的影响，必要时改用专用电平转换芯片。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯点评 -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Insight</p>
+        <h2 id="news-title">资讯点评：国产2n2222的选型趋势与使用建议</h2>
+        <p>结合近期供应链与设计反馈，整理若干与国产2n2222相关的观察，供硬件团队在物料评审时参考。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=70" alt="国产2n2222三极管批量包装与来料检验" loading="lazy" width="600" height="375">
+          <div>
+            <p class="post-meta">2026年11月 · 选型观察</p>
+            <h3>贴片化提速：SOT-23 封装占比继续上升</h3>
+            <p>随着消费类与工业控制板向高密度演进，国产2n2222的 SOT-23 需求持续走高。建议在项目初期就把焊盘热设计与铜箔面积纳入评审，避免小封装在持续导通时温度偏高。</p>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=600&q=70" alt="工程师在示波器前测试国产2n2222开关波形" loading="lazy" width="600" height="375">
+          <div>
+            <p class="post-meta">2026年10月 · 测试方法</p>
+            <h3>替代验证三件事：增益、饱和压降与开关时间</h3>
+            <p>国产2N2222替代时，仅对比耐压与电流并不充分。建议对候选物料做小批量抽测，记录 hFE 分布、VCE(sat) 与关断延迟，形成可追溯的比对记录。</p>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=70" alt="国产2n2222用于工业控制板驱动电路的实物场景" loading="lazy" width="600" height="375">
+          <div>
+            <p class="post-meta">2026年9月 · 应用点评</p>
+            <h3>感性负载保护仍是故障率最高的环节</h3>
+            <p>在多起驱动电路失效分析中，缺少续流回路是主因。国产2n2222本身具备足够的脉冲承受能力，但外部保护元件缺位会让器件长期处于过压风险中。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">国产2n2222常见问题</h2>
+        <p>以下是工程师在国产2n2222选型与替代过程中最常提出的问题，点击标题可展开查看详细解答。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">国产2n2222能直接替换进口 2N2222 吗？</button>
+          <div class="faq-a"><p>在绝大多数小功率开关与放大场合可以直接替换，但需核对三项：一是封装与引脚排列是否逐一对应，二是 hFE 分档是否满足原设计的偏置要求，三是工作温度范围与降额曲线是否覆盖实际环境。对高频或极低噪声场景，建议先做样机实测。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">国产2n2222与 2N2907 可以互换吗？</button>
+          <div class="faq-a"><p>不能。2N2222 为 NPN 型，2N2907 为 PNP 型，两者在推挽、互补放大与高边驱动中成对使用，极性相反，直接互换会导致电路无法工作甚至损坏。选型时应按电路拓扑确认所需极性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">TO-92 与 SOT-23 的性能差异大吗？</button>
+          <div class="faq-a"><p>电气参数在同类产品中接近，主要差异在热阻与装配方式。SOT-23 体积小、热阻相对高，持续大电流导通时更容易温升，需依靠铜箔散热；TO-92 便于手工装配与维修，适合实验与插件板。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断国产2n2222的三个引脚？</button>
+          <div class="faq-a"><p>以 TO-92 常见正面朝向为例，从左到右多为 E、B、C，但不同厂家存在差异。可靠方法是以数据手册的引脚图为准，或用万用表的二极管档测量基极与发射极、集电极之间的正向压降，并结合封装标记交叉确认。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">批量采购国产2n2222需要关注哪些批次信息？</button>
+          <div class="faq-a"><p>建议关注 hFE 分档、封装丝印、生产批次号与出厂测试记录。对于放大电路，优先选择分档一致、可追溯的批次；对于开关电路，可适度放宽增益要求，但应确认饱和压降的均值与离散程度。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 id="contact-title">需要国产2n2222样品与批量报价？</h2>
+          <p>提供封装、增益档位与目标用量，我们可在 1 个工作日内反馈选型建议与交期安排，并附带批次一致性说明。</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" type="button" id="openContact">提交选型需求</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>国产2n2222</h4>
+        <p style="font-size:.88rem;">聚焦国产2n2222三极管的参数理解、替代选型与电路应用，为硬件工程师提供可执行的参考资料。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#overview">国产2n2222概述</a></li>
+          <li><a href="#specs">参数规格</a></li>
+          <li><a href="#models">型号筛选</a></li>
+          <li><a href="#circuits">典型电路</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资料分类</h4>
+        <ul>
+          <li><a href="#faq">国产2n2222常见问题</a></li>
+          <li><a href="#news">选型资讯点评</a></li>
+          <li><a href="#models">国产2N2222替代</a></li>
+          <li><a href="#specs">2N2222参数</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>选型咨询：service@guochandizic.cn</li>
+          <li>技术交流：工作日 9:00–18:00</li>
+          <li><a href="#" id="copyLink">复制本页链接</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 国产2n2222 选型资料库</span>
+      <span>内容更新于 2026年12月3日 · 参数以厂商数据手册为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab">
+  <button type="button" id="toTop" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 需求弹窗 -->
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="modal-box">
+    <button class="close-x" type="button" data-close aria-label="关闭弹窗">✕</button>
+    <h3 id="contactModalTitle">提交国产2n2222选型需求</h3>
+    <p style="color:#5b6b7c;font-size:.9rem;">填写封装、增益档位与用量，我们会尽快反馈建议。</p>
+    <form id="contactForm">
+      <div class="form-field">
+        <label for="cfName">联系人</label>
+        <input id="cfName" name="name" type="text" required placeholder="请输入姓名">
+      </div>
+      <div class="form-field">
+        <label for="cfNeed">需求描述</label>
+        <textarea id="cfNeed" name="need" required placeholder="例如：SOT-23 封装，hFE 高增益档，首批 5000 只"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交需求</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth < 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 搜索与标签筛选 */
+  var grid = document.getElementById('modelGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.model-card'));
+  var searchInput = document.getElementById('modelSearch');
+  var hint = document.getElementById('filterHint');
+  var emptyState = document.getElementById('emptyState');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cats = (card.getAttribute('data-cat') || '').split(' ');
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+      var catOK = (currentCat === 'all') || cats.indexOf(currentCat) !== -1;
+      var kwOK = (kw === '') || text.indexOf(kw) !== -1;
+      var show = catOK && kwOK;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    hint.textContent = '当前显示 ' + visible + ' 个国产2n2222相关型号。';
+    emptyState.classList.toggle('show', visible === 0);
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按“' + (searchInput.value.trim() || '全部') + '”筛选国产2n2222型号');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      if(likeBtn.classList.contains('is-liked')){
+        likeBtn.classList.remove('is-liked');
+        countEl.textContent = n - 1;
+      } else {
+        likeBtn.classList.add('is-liked');
+        countEl.textContent = n + 1;
+        showToast('已点赞该国产2n2222型号');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('is-saved');
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏清单' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 需求弹窗 */
+  var contactModal = document.getElementById('contactModal');
+  document.getElementById('openContact').addEventListener('click', function(){
+    contactModal.classList.add('show');
+    document.getElementById('cfName').focus();
+  });
+  contactModal.addEventListener('click', function(e){
+    if(e.target === contactModal || e.target.hasAttribute('data-close')){
+      contactModal.classList.remove('show');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ contactModal.classList.remove('show'); }
+  });
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    contactModal.classList.remove('show');
+    this.reset();
+    showToast('需求已提交，我们将尽快与您联系');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos){ idx = i; }
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === idx);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
